@@ -25,6 +25,7 @@ from .dwdforecast    import DWDForecast
 from .openweather    import OWMForecast
 from .pvmodel        import PVModel
 from .solcast        import SolCast
+from .forecastsolar  import ForecastSolar
 from .visualcrossing import VisualCrossing
 from .entsoe         import EntsoE
 from .co2signal      import CO2signal
@@ -114,6 +115,10 @@ class ForecastManager:
     def processSolCast(self):
         mySolCast = SolCast(self.config)
         mySolCast.getSolCast()
+
+    def processForecastSolar(self):
+        myFS = ForecastSolar(self.config)
+        myFS.getForecastSolar()
 
     def processVisualCrossing(self):
         if not self._check_hasPVModel('VisualCrossing'):
@@ -286,6 +291,7 @@ class ForecastManager:
             elif m == 'MOSMIX_S':       self.processDWDFile('S')     # gets latest forecast (MOSMIX_S - DWD)
             elif m == 'SolCast':        self.processSolCast()        # get / post solcast
             elif m == 'VisualCrossing': self.processVisualCrossing() # get VisualCrossing data
+            elif m == 'ForecastSolar':  self.processForecastSolar()  # get forecast.solar data
             elif m == 'OpenWeatherMap': self.processOpenWeather()    # get OpenWeatherMap data
             elif m == 'Entso-E':        self.processEntsoE()         # Entso-E based CO2 forecast
             elif m == 'CO2signal':      self.processCO2signal()      # CO2signal from electricityMaps.com
@@ -297,7 +303,7 @@ class ForecastManager:
             print('Error - Method ' + m + ': ' + str(e))            
 
     def runForecasts(self):
-        methods = ['MOSMIX_L', 'MOSMIX_S', 'SolCast', 'VisualCrossing', 'OpenWeatherMap', 'Entso-E', 'CO2signal', 'FileInput']
+        methods = ['MOSMIX_L', 'MOSMIX_S', 'SolCast', 'ForecastSolar', 'VisualCrossing', 'OpenWeatherMap', 'Entso-E', 'CO2signal', 'FileInput']
         runList = []
         if 'Forecasts' in self.config.sections():
             for m in methods:
